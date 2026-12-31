@@ -1,8 +1,32 @@
 ﻿# x86-64 Paging, NX/DEP, and Page-Fault Handling
 
-How a 64-bit virtual address becomes a physical byte, how NX/DEP
-blocks instruction execution from data pages, and how the CPU and
-Linux kernel handle the resulting page fault.
+How a 64-bit virtual address is translated into a physical address, how NX/DEP prevents instruction execution from non-executable memory pages, and how the CPU and Linux kernel handle the resulting page fault.
+## Motivation
+While learning binary exploitation, I became curious about the underlying mechanisms of Data Execution Prevention (DEP). These notes originated from three fundamental questions:
+1. What is DEP?
+2. How do the CPU and operating system kernel enforce DEP?
+3. What happens when DEP is violated, how does the CPU report the violation, and how does the kernel handle it?
+To answer these questions, I had to take a step back and study several underlying concepts in computer architecture and operating system internals.
+### Topics Explored
+- Process virtual address space and memory regions
+- Virtual memory, physical memory and their relationship
+- Virtual address structure and canonical addressing
+- Paging and virtual-to-physical memory mappings
+- How the kernel establishes mappings and assigns page permissions
+- Virtual Page Number (VPN) decomposition and four-level paging
+- Page table entries, control flags and the NX bit
+- CR3 and hardware page table traversal
+- Memory Management Unit (MMU) and address translation
+- Translation Lookaside Buffer (TLB) and permission caching
+- IA32_EFER.NXE and how the CPU interprets bit 63 as an execution restriction
+- Hardware enforcement of memory permissions
+- DEP violations and CPU-generated page fault exceptions
+- CR2, page-fault error codes and the Interrupt Descriptor Table (IDT)
+- Linux kernel exception handling and signal delivery
+### Learning Objective
+My objective was to understand DEP from first principles, tracing the entire mechanism from virtual memory management and hardware-assisted address translation to execution permission enforcement, exception generation and kernel-level fault handling.
+
+These notes document that learning journey, including the questions I encountered, the underlying concepts I needed to understand and how those concepts ultimately connect to explain DEP.
 
 ## Start here
 
