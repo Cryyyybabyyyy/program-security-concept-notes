@@ -57,7 +57,7 @@ flowchart TD
     style G fill:#b36b16,color:#fff
 ```
 
-## Test yourself
+## Quiz
 
 > [!question]- Who provides the PML4 base address?  
 > CR3, configured by the OS kernel.
@@ -74,7 +74,7 @@ flowchart TD
 > [!question]- What happens if any selected entry has NX = 1?  
 > The corresponding page is non-executable, assuming NX is enabled.
 
-> [!summary] Remember  
+> [!summary] Have to Remember  
 > **CR3** → Where to start.  
 > **Index** → Which entry to select.  
 > **Entry** → Where to go next and what is permitted.  
